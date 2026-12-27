@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Pointer ses heures de travail par projet.">
+  <title>Pointage</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header id="band">
+    <div class="wrap">
+      <div class="bar">
+        <h1>Pointage</h1>
+        <button type="button" id="sync" class="sync"><span id="sync-text" role="status"></span></button>
+      </div>
+      <div id="now"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="notice" class="notice" hidden></p>
+    <section aria-labelledby="h-projects">
+      <div class="head">
+        <h2 id="h-projects">Projets</h2>
+        <button type="button" id="add-project" class="quiet">Nouveau projet</button>
+      </div>
+      <div id="projects"></div>
+    </section>
+    <section aria-labelledby="h-week">
+      <div class="head">
+        <h2 id="h-week"></h2>
+        <div class="pager">
+          <button type="button" id="week-prev" class="quiet icon" aria-label="Semaine précédente">‹</button>
+          <button type="button" id="week-now" class="quiet">Aujourd’hui</button>
+          <button type="button" id="week-next" class="quiet icon" aria-label="Semaine suivante">›</button>
+        </div>
+      </div>
+      <div id="week"></div>
+    </section>
+    <section aria-labelledby="h-day">
+      <div class="head">
+        <h2 id="h-day"></h2>
+        <button type="button" id="add-session" class="quiet">Ajouter une session</button>
+      </div>
+      <div id="day"></div>
+    </section>
+  </main>
+
+  <dialog id="session-dialog" aria-labelledby="session-title">
+    <form method="dialog" novalidate>
+      <h2 id="session-title"></h2>
+      <label>Projet <select name="project"></select></label>
+      <label>Début <input type="datetime-local" name="start" required></label>
+      <label>Fin <input type="datetime-local" name="end"></label>
+      <p class="hint" data-running>Laisse la fin vide pour garder le chrono en marche.</p>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" data-delete>Supprimer</button>
+        <button type="button" class="quiet" data-close>Annuler</button>
+        <button type="submit" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <form method="dialog" novalidate>
+      <h2 id="project-title"></h2>
+      <label>Nom <input name="name" maxlength="40" autocomplete="off" required></label>
+      <fieldset><legend>Couleur</legend><div class="swatches"></div></fieldset>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" data-archive>Archiver</button>
+        <button type="button" class="quiet" data-close>Annuler</button>
+        <button type="submit" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" novalidate>
+      <h2 id="settings-title">Enregistrer sur GitHub</h2>
+      <p id="settings-state" class="hint"></p>
+      <ol class="steps">
+        <li>Crée un dépôt <strong>privé</strong>, par exemple <code>pointage-donnees</code> : <a href="https://github.com/new" target="_blank" rel="noopener">nouveau dépôt</a>.</li>
+        <li>Crée une clé limitée à ce dépôt, avec l’accès <strong>Contents : Read and write</strong> : <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">nouvelle clé</a>.</li>
+        <li>Remplis les deux champs ci-dessous. La clé reste dans ce navigateur.</li>
+      </ol>
+      <label>Dépôt privé <input name="repo" placeholder="ton-compte/pointage-donnees" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <label>Clé GitHub <input name="token" type="password" autocomplete="off"></label>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" data-disconnect>Déconnecter</button>
+        <button type="button" class="quiet" data-close>Fermer</button>
+        <button type="submit" class="primary">Connecter</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
